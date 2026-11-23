@@ -20,4 +20,4 @@ function App(){
       }
     }
 loadItems()
-  }, [])
+  }, [])}
