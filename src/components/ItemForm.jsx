@@ -23,7 +23,7 @@ function ItemForm({ onAdd }) {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className="item-form" onSubmit={handleSubmit}>
       <input
         type="text"
         placeholder="Item Name"
