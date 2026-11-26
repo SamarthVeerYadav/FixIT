@@ -1,3 +1,65 @@
+from fastapi import FastAPI,Depends
+from sqlalchemy.orm import Session
+from database import engine,get_db
+from models import Base,Item
+from schemas import ItemCreate,ItemResponse
+
+#Create database tables
+Base.metadata.create_all(bind=engine)
+
+
+app=FastAPI()
+
+
+@app.get("/")
+def home():
+    return{
+        "message":"FIX it API is running"
+    }
+
+@app.post("/items",response_model=ItemResponse)
+def create_item(
+    item:ItemCreate,
+    db:Session = Depends(get_db)
+):
+    new_item = Item(
+        item_name= item.item_name,
+        problem=item.problem,
+        priority=item.priority,
+        status = item.status
+    )
+
+    db.add(new_item)
+    db.commit()
+    db.refresh(new_item)
+
+    return new_item
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 import sqlite3
 from contextlib import closing
 from pathlib import Path
